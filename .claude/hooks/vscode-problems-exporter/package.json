@@ -1,0 +1,11 @@
+{
+  "name": "problems-exporter",
+  "displayName": "Problems Exporter (Claude hook)",
+  "description": "Writes VS Code Problems (error/warning) to node_modules/.cache/vscode-problems.json for the Claude Code check hook.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.80.0" },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.cjs"
+}

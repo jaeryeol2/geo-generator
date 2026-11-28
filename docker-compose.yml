@@ -1,0 +1,61 @@
+services:
+  app:
+    build: .
+    # No `ports` - only reachable through caddy on the compose network. The
+    # login cookie is `secure` in production, so plain-HTTP access to :3000
+    # could never log in anyway.
+    # tini as PID 1: reaps Chromium's child processes and forwards SIGTERM
+    # (otherwise `pnpm` is PID 1 and does neither).
+    init: true
+    environment:
+      # Overrides the app's default `file:./prisma/dev.db` so the SQLite file
+      # lives outside the image's baked-in /app/prisma directory (which also
+      # holds schema.prisma/migrations/seed.ts) - keeps the data volume from
+      # ever shadowing or being shadowed by files the image ships.
+      - DATABASE_URL=file:/data/dev.db
+      # Required for dotenvx to decrypt the encrypted .env (not in git -
+      # copied to the server by hand, see lightsail-deploy-guide.md) at
+      # runtime (GEMINI_API_KEY, AUTH_JWT_SECRET, ADMIN_PASSWORD, etc.).
+      # Set this as a real host/CI secret (EC2 instance env, secrets
+      # manager, `export DOTENV_PRIVATE_KEY=...` before `docker compose up`)
+      # - never commit it, it's the key that makes the encrypted .env useful.
+      # `:?` fails `docker compose up` immediately when it's missing instead
+      # of booting with an empty key.
+      - DOTENV_PRIVATE_KEY=${DOTENV_PRIVATE_KEY:?DOTENV_PRIVATE_KEY is required}
+    volumes:
+      - db-data:/data
+    restart: unless-stopped
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+  # TLS termination (automatic Let's Encrypt) in front of app. Its
+  # reverse_proxy has no response timeout by default, so the 310s extract
+  # requests pass through untouched - don't put a Cloudflare proxy (100s) or
+  # an ALB (60s idle default) in front of it.
+  caddy:
+    image: caddy:2
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    environment:
+      # Public hostname whose DNS A record points at this server (e.g.
+      # geo.example.com). `localhost` works for a local test with Caddy's
+      # internal CA.
+      - DOMAIN=${DOMAIN:?DOMAIN is required}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:

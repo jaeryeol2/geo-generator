@@ -1,0 +1,70 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files - public repo: never commit .env (even dotenvx-encrypted) or its
+# decryption key. Template lives in .env.example.
+.env
+.env.keys
+env.keys
+.env.local
+.env.*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# prisma - local SQLite dev database
+/prisma/dev.db
+/prisma/dev.db-journal
+
+# codegraph - locally generated code index cache, regenerate via `tokless index`
+/.codegraph/
+
+# claude code - personal/local-only state, never shared
+/.claude/settings.local.json
+/.claude/scheduled_tasks.lock
+
+# generated presentation output (docs/generate_presentation.js) - large
+# binary, regenerate locally rather than tracking in git
+*.pptx
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# graphify's local knowledge-graph output — regenerable, not committed (run `/graphify`).
+/graphify-out/
+
+# graft/trail per-machine helpers (bake local absolute paths)
+/.claude/helpers/

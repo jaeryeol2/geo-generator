@@ -1,0 +1,43 @@
+{
+  "name": "geo-generator",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm run db:generate && pnpm run db:deploy && pnpm run db:seed && dotenvx run -- next dev --port 3010",
+    "build": "dotenvx run -- next build",
+    "start": "pnpm run db:deploy && pnpm run db:seed && dotenvx run -- next start",
+    "lint": "eslint",
+    "db:generate": "dotenvx run -- prisma generate",
+    "db:migrate": "dotenvx run -- prisma migrate dev",
+    "db:deploy": "dotenvx run -- prisma migrate deploy",
+    "db:seed": "dotenvx run -- prisma db seed",
+    "test": "dotenvx run -- tsx --test --experimental-test-module-mocks \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@google/design.md": "^0.4.0",
+    "@prisma/adapter-better-sqlite3": "^7.10.0",
+    "@prisma/client": "^7.10.0",
+    "app-fetch": "^1.0.1",
+    "cheerio": "^1.2.0",
+    "jose": "^6.2.10",
+    "next": "^16.4.2",
+    "puppeteer-core": "^25.9.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@dotenvx/dotenvx": "^2.23.0",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16.3.4",
+    "eslint-plugin-sonarjs": "4.2.2",
+    "prisma": "7.10.0",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.13",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@12.4.2"
+}

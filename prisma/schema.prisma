@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  USER
+}
+
+model User {
+  id                 String    @id @default(cuid())
+  email              String    @unique
+  passwordHash       String
+  role               Role      @default(USER)
+  // True for admin-created accounts until the user changes their
+  // auto-generated temp password; false for accounts seeded with a
+  // known password (e.g. the bootstrap admins in prisma/seed.ts).
+  mustChangePassword Boolean   @default(true)
+  // Account access cutoff date. Null means no expiry. Checked at login
+  // time only (not on every request) - see proxy.ts.
+  accessExpiresAt    DateTime?
+  // Bumped to force-invalidate every already-issued token for this user
+  // (admin-triggered force logout, or a password change). verifyAuthToken
+  // rejects any token whose embedded tokenVersion doesn't match this value.
+  tokenVersion       Int       @default(0)
+  // IP the user most recently logged in from - best-effort, from proxy
+  // headers. Audit trail only, not for access control (see getClientIp).
+  lastLoginIp        String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+}

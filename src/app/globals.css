@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* Design tokens - generated from .claude/rules/DESIGN.md (Apple design language) via `npx @google/design.md export --format css-tailwind`, plus manual additions noted inline. Keep in sync with that file. */
+@theme {
+  --color-primary: #0066cc;
+  --color-primary-focus: #0071e3;
+  --color-primary-on-dark: #2997ff;
+  --color-ink: #1d1d1f;
+  --color-body: #1d1d1f;
+  --color-body-on-dark: #ffffff;
+  --color-body-muted: #cccccc;
+  --color-ink-muted-80: #333333;
+  --color-ink-muted-48: #7a7a7a;
+  --color-divider-soft: #f0f0f0;
+  --color-hairline: #e0e0e0;
+  --color-canvas: #ffffff;
+  --color-canvas-parchment: #f5f5f7;
+  --color-surface-pearl: #fafafc;
+  --color-surface-tile-1: #272729;
+  --color-surface-tile-2: #2a2a2c;
+  --color-surface-tile-3: #252527;
+  --color-surface-black: #000000;
+  --color-surface-chip-translucent: #d2d2d7;
+  --color-on-primary: #ffffff;
+  --color-on-dark: #ffffff;
+
+  --font-hero-display: "SF Pro Display, system-ui, -apple-system, sans-serif";
+  --font-display-lg: "SF Pro Display, system-ui, -apple-system, sans-serif";
+  --font-display-md: "SF Pro Text, system-ui, -apple-system, sans-serif";
+  --font-lead: "SF Pro Display, system-ui, -apple-system, sans-serif";
+  --font-lead-airy: "SF Pro Text, system-ui, -apple-system, sans-serif";
+  --font-tagline: "SF Pro Display, system-ui, -apple-system, sans-serif";
+  --font-body-strong: "SF Pro Text, system-ui, -apple-system, sans-serif";
+  --font-body: "SF Pro Text, system-ui, -apple-system, sans-serif";
+  --font-dense-link: "SF Pro Text, system-ui, -apple-system, sans-serif";
+  --font-caption: "SF Pro Text, system-ui, -apple-system, sans-serif";
+  --font-caption-strong: "SF Pro Text, system-ui, -apple-system, sans-serif";
+  --font-button-large: "SF Pro Text, system-ui, -apple-system, sans-serif";
+  --font-button-utility: "SF Pro Text, system-ui, -apple-system, sans-serif";
+  --font-fine-print: "SF Pro Text, system-ui, -apple-system, sans-serif";
+  --font-micro-legal: "SF Pro Text, system-ui, -apple-system, sans-serif";
+  --font-nav-link: "SF Pro Text, system-ui, -apple-system, sans-serif";
+
+  --text-hero-display: 56px;
+  --text-display-lg: 40px;
+  --text-display-md: 34px;
+  --text-lead: 28px;
+  --text-lead-airy: 24px;
+  --text-tagline: 21px;
+  --text-body-strong: 17px;
+  --text-body: 17px;
+  --text-dense-link: 17px;
+  --text-caption: 14px;
+  --text-caption-strong: 14px;
+  --text-button-large: 18px;
+  --text-button-utility: 14px;
+  --text-fine-print: 12px;
+  --text-micro-legal: 10px;
+  --text-nav-link: 12px;
+
+  --tracking-hero-display: -0.28px;
+  --tracking-display-md: -0.374px;
+  --tracking-lead: 0.196px;
+  --tracking-tagline: 0.231px;
+  --tracking-body-strong: -0.374px;
+  --tracking-body: -0.374px;
+  --tracking-caption: -0.224px;
+  --tracking-caption-strong: -0.224px;
+  --tracking-button-utility: -0.224px;
+  --tracking-fine-print: -0.12px;
+  --tracking-micro-legal: -0.08px;
+  --tracking-nav-link: -0.12px;
+
+  --font-weight-hero-display: 600;
+  --font-weight-display-lg: 600;
+  --font-weight-display-md: 600;
+  --font-weight-lead: 400;
+  --font-weight-lead-airy: 300;
+  --font-weight-tagline: 600;
+  --font-weight-body-strong: 600;
+  --font-weight-body: 400;
+  --font-weight-dense-link: 400;
+  --font-weight-caption: 400;
+  --font-weight-caption-strong: 600;
+  --font-weight-button-large: 300;
+  --font-weight-button-utility: 400;
+  --font-weight-fine-print: 400;
+  --font-weight-micro-legal: 400;
+  --font-weight-nav-link: 400;
+
+  /* Prefixed apple-* to avoid reusing Tailwind's own xs/sm/md/lg scale-suffix vocabulary - confirmed in this project's Tailwind build that reusing those suffixes under an unrelated namespace (e.g. --spacing-sm) leaks into other utilities that share the same suffix (e.g. max-w-sm), not just the intended one. rounded-pill/rounded-apple-full are additive new utilities; existing rounded-sm/md/lg/xl are untouched. */
+  --radius-apple-none: 0px;
+  --radius-apple-xs: 5px;
+  --radius-apple-sm: 8px;
+  --radius-apple-md: 11px;
+  --radius-apple-lg: 18px;
+  --radius-pill: 9999px;
+  --radius-apple-full: 9999px;
+
+  --spacing-apple-xxs: 4px;
+  --spacing-apple-xs: 8px;
+  --spacing-apple-sm: 12px;
+  --spacing-apple-md: 17px;
+  --spacing-apple-lg: 24px;
+  --spacing-apple-xl: 32px;
+  --spacing-apple-xxl: 48px;
+  --spacing-apple-section: 80px;
+}
+
+:root {
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
+  color-scheme: light;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #09090b;
+    --foreground: #fafafa;
+    color-scheme: dark;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: -0.374px;
+}
+
+/* Custom Smooth & Sleek Internal Scrollbar */
+.geo-custom-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 163, 175, 0.4) transparent;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+
+.geo-custom-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.geo-custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.geo-custom-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.4);
+  border-radius: 9999px;
+}
+
+.geo-custom-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(156, 163, 175, 0.7);
+}

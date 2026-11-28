@@ -1,0 +1,28 @@
+node_modules
+.next
+.git
+.codegraph
+prisma/dev.db
+prisma/dev.db-journal
+.env.keys
+.env.local
+.env.*.local
+npm-debug.log*
+*.pptx
+prisma/*.db*
+
+# Dev tooling / docs / agent config - not needed to build or run the app,
+# and the runner stage copies the whole /app, so anything left here ships.
+docs
+graft
+graphify-out
+.claude
+.agents
+.mcp.json
+.vscode
+.ignore
+*.md
+tsconfig.tsbuildinfo
+Dockerfile
+docker-compose.yml
+Caddyfile
